@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Panel Bot Discord</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #0d1117;
+            color: #fff;
+            text-align: center;
+        }
+        .container {
+            margin-top: 50px;
+        }
+        button {
+            background: #5865f2;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            margin: 10px;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        button:hover {
+            background: #404eed;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Panel de Contrôle Bot Discord 🚀</h1>
+        <button onclick="sendCommand('ping')">Ping</button>
+        <button onclick="sendCommand('gen')">Gen</button>
+        <button onclick="sendCommand('restock')">Restock</button>
+        <button onclick="sendCommand('checker')">Checker</button>
+    </div>
+
+    <script>
+        async function sendCommand(action) {
+            let response = await fetch(`/api/${action}`, {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({secret: "BestGenCoGen"})
+            });
+            let result = await response.json();
+            alert(JSON.stringify(result));
+        }
+    </script>
+</body>
+</html>
